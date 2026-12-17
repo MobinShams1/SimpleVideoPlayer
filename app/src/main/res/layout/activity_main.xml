@@ -1,59 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:background="#000000"
+    android:background="#0D0D0F"
     android:padding="16dp">
 
-    <VideoView
-        android:id="@+id/videoView"
+    <!-- بخش پخش ویدیو در مرکز صفحه -->
+    <FrameLayout
+        android:id="@+id/videoContainer"
         android:layout_width="match_parent"
-        android:layout_height="260dp" />
-
-    <LinearLayout
-        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:layout_centerInParent="true"
+        android:background="#000000">
+
+        <VideoView
+            android:id="@+id/videoView"
+            android:layout_width="match_parent"
+            android:layout_height="280dp"
+            android:layout_gravity="center" />
+    </FrameLayout>
+
+    <!-- نوار کنترلی پایین صفحه با پس‌زمینه کپسولی -->
+    <LinearLayout
+        android:id="@+id/controlBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/control_bar_bg"
         android:gravity="center"
-        android:layout_marginTop="24dp">
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="14dp">
 
         <ImageButton
             android:id="@+id/btnPrev"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:src="@android:drawable/ic_media_previous"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/btn_circle_bg"
             android:contentDescription="قبلی"
-            android:layout_marginEnd="16dp" />
+            android:padding="10dp"
+            android:src="@android:drawable/ic_media_previous"
+            app:tint="#FFFFFF" />
 
         <ImageButton
             android:id="@+id/btnPlay"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:src="@android:drawable/ic_media_play"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/btn_circle_bg"
             android:contentDescription="پخش"
-            android:layout_marginEnd="16dp" />
+            android:padding="14dp"
+            android:src="@android:drawable/ic_media_play"
+            app:backgroundTint="#FF5722"
+            app:tint="#FFFFFF" />
 
         <ImageButton
             android:id="@+id/btnPause"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:src="@android:drawable/ic_media_pause"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/btn_circle_bg"
             android:contentDescription="توقف"
-            android:layout_marginEnd="16dp" />
+            android:padding="14dp"
+            android:src="@android:drawable/ic_media_pause"
+            app:backgroundTint="#3D3D45"
+            app:tint="#FFFFFF" />
 
         <ImageButton
             android:id="@+id/btnNext"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/btn_circle_bg"
+            android:contentDescription="بعدی"
+            android:padding="10dp"
             android:src="@android:drawable/ic_media_next"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="بعدی" />
+            app:tint="#FFFFFF" />
 
     </LinearLayout>
 
-</LinearLayout>
+</RelativeLayout>
